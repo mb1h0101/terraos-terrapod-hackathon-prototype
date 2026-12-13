@@ -1,12 +1,14 @@
 ﻿# TerraOS Delivery Status
 
 ## Completed mechanisms
-- Public dashboard and Student Prototype
+- Public TerraOS field operations console
 - Hardware-neutral telemetry endpoint (`POST /api/v1/telemetry`)
 - Command request endpoint (`POST /api/v1/robot/commands`)
 - Event history endpoint with date filters (`GET /api/v1/history?from=YYYY-MM-DD&to=YYYY-MM-DD`)
 - CSV export (`GET /api/v1/export.csv`)
 - Server-Sent Events real-time feed (`GET /api/v1/stream`)
+- Persistent selectable field-site registry and surveyed boundary save API (`GET` / `POST` `/api/v1/sites`)
+- Actual University of Mauritius Réduit base map, street/satellite switch, map expansion, and boundary drawing workflow
 - Cloud persistence adapter prepared for Supabase (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`)
 - Integration and handoff page (`/handoff.html`)
 

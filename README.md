@@ -4,7 +4,7 @@ A responsive farm command center and universal robot integration demo for TerraP
 
 ## What is included
 - TerraOS dashboard: farm map, field alerts, soil / power indicators, tasks, AI helper and robot panel.
-- TerraPod Student Prototype: rover scope, safety boundary and concise hackathon demo flow.
+- TerraOS formal field operations console: rover scope, safety boundary and accountable field workflow.
 - Universal Device Connector: MQTT/Wi-Fi, serial, Bluetooth, LoRaWAN, ROS, Python, Arduino and REST bridge options.
 - Local gateway APIs for robot status, telemetry and commands.
 
