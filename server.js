@@ -4,11 +4,11 @@ const sitesPath=path.join(__dirname,'terrapod-sites.json');
 let status={online:false,robotId:null,activity:'No telemetry received',lastCommand:null,updatedAt:null,telemetry:{}};
 let history=[];try{history=JSON.parse(fs.readFileSync(storePath,'utf8'));}catch(e){}
 const defaultSites=[
-  {id:'uom-reduit',name:'UoM Réduit Campus · Overview',kind:'Campus map overview',lat:-20.23490,lng:57.49660,zoom:16,boundary:[[-20.23355,57.49525],[-20.23355,57.49885],[-20.23655,57.49885],[-20.23655,57.49525]],source:'TerraOS campus map extent'},
-  {id:'uom-north-sector',name:'UoM Réduit · North sector',kind:'Campus operational zone',lat:-20.23410,lng:57.49625,zoom:18,boundary:[[-20.23365,57.49535],[-20.23365,57.49720],[-20.23455,57.49720],[-20.23455,57.49535]],source:'TerraOS campus map zone'},
-  {id:'uom-central-sector',name:'UoM Réduit · Central sector',kind:'Campus operational zone',lat:-20.23495,lng:57.49635,zoom:18,boundary:[[-20.23455,57.49545],[-20.23455,57.49735],[-20.23540,57.49735],[-20.23540,57.49545]],source:'TerraOS campus map zone'},
-  {id:'uom-east-sector',name:'UoM Réduit · East sector',kind:'Campus operational zone',lat:-20.23500,lng:57.49800,zoom:18,boundary:[[-20.23445,57.49730],[-20.23445,57.49875],[-20.23560,57.49875],[-20.23560,57.49730]],source:'TerraOS campus map zone'},
-  {id:'uom-south-sector',name:'UoM Réduit · South sector',kind:'Campus operational zone',lat:-20.23590,lng:57.49655,zoom:18,boundary:[[-20.23540,57.49545],[-20.23540,57.49765],[-20.23645,57.49765],[-20.23645,57.49545]],source:'TerraOS campus map zone'}
+  {id:'uom-reduit',name:'UoM Réduit Campus · Overview',kind:'Campus map overview',lat:-20.23490,lng:57.49660,zoom:16,boundary:[],source:'University of Mauritius, Réduit'},
+  {id:'uom-north-sector',name:'UoM Réduit · North sector',kind:'Campus map focus',lat:-20.23410,lng:57.49625,zoom:18,boundary:[],source:'TerraOS map focus; boundary not yet surveyed'},
+  {id:'uom-central-sector',name:'UoM Réduit · Central sector',kind:'Campus map focus',lat:-20.23495,lng:57.49635,zoom:18,boundary:[],source:'TerraOS map focus; boundary not yet surveyed'},
+  {id:'uom-east-sector',name:'UoM Réduit · East sector',kind:'Campus map focus',lat:-20.23500,lng:57.49800,zoom:18,boundary:[],source:'TerraOS map focus; boundary not yet surveyed'},
+  {id:'uom-south-sector',name:'UoM Réduit · South sector',kind:'Campus map focus',lat:-20.23590,lng:57.49655,zoom:18,boundary:[],source:'TerraOS map focus; boundary not yet surveyed'}
 ];
 let sites=defaultSites;try{const saved=JSON.parse(fs.readFileSync(sitesPath,'utf8'));if(Array.isArray(saved)&&saved.length)sites=saved;}catch(e){}
 const listeners=new Set();
