@@ -3,7 +3,13 @@ const storePath=path.join(__dirname,'terrapod-history.json');
 const sitesPath=path.join(__dirname,'terrapod-sites.json');
 let status={online:false,robotId:null,activity:'No telemetry received',lastCommand:null,updatedAt:null,telemetry:{}};
 let history=[];try{history=JSON.parse(fs.readFileSync(storePath,'utf8'));}catch(e){}
-const defaultSites=[{id:'uom-reduit',name:'UoM Réduit Campus',kind:'Campus base map',lat:-20.23490,lng:57.49660,zoom:16,boundary:[],source:'University of Mauritius, Réduit'}];
+const defaultSites=[
+  {id:'uom-reduit',name:'UoM Réduit Campus · Overview',kind:'Campus map overview',lat:-20.23490,lng:57.49660,zoom:16,boundary:[],source:'University of Mauritius, Réduit'},
+  {id:'uom-north-sector',name:'UoM Réduit · North sector',kind:'Campus operational zone',lat:-20.23395,lng:57.49610,zoom:17,boundary:[],source:'TerraOS campus map zone'},
+  {id:'uom-central-sector',name:'UoM Réduit · Central sector',kind:'Campus operational zone',lat:-20.23490,lng:57.49660,zoom:17,boundary:[],source:'TerraOS campus map zone'},
+  {id:'uom-east-sector',name:'UoM Réduit · East sector',kind:'Campus operational zone',lat:-20.23485,lng:57.49800,zoom:17,boundary:[],source:'TerraOS campus map zone'},
+  {id:'uom-south-sector',name:'UoM Réduit · South sector',kind:'Campus operational zone',lat:-20.23600,lng:57.49655,zoom:17,boundary:[],source:'TerraOS campus map zone'}
+];
 let sites=defaultSites;try{const saved=JSON.parse(fs.readFileSync(sitesPath,'utf8'));if(Array.isArray(saved)&&saved.length)sites=saved;}catch(e){}
 const listeners=new Set();
 function broadcast(event){const payload='data: '+JSON.stringify(event)+'\n\n';for(const res of listeners){try{res.write(payload)}catch(e){listeners.delete(res)}}}
