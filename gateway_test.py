@@ -2,7 +2,7 @@ import json, urllib.request
 
 base='http://127.0.0.1:4180'
 page=urllib.request.urlopen(base+'/').read().decode()
-assert 'Field map & route' in page and 'Field sites & boundaries' in page and 'Mission & telemetry record' in page and '/api/v1/sites' in page
+assert 'Field map & route' in page and 'Live operations' in page and 'Field & missions' in page and 'System & records' in page and 'Verified telemetry trend' in page and '/api/v1/sites' in page
 
 req=urllib.request.Request(base+'/api/v1/telemetry',data=json.dumps({'robotId':'TERRAPOD-QA','battery':82,'activity':'Gateway verification','latitude':-20.23490,'longitude':57.49660,'mode':'AUTO','soilMoisture':47}).encode(),headers={'Content-Type':'application/json'},method='POST')
 t=json.load(urllib.request.urlopen(req)); assert t['accepted'] and t['status']['telemetry']['latitude']==-20.23490
